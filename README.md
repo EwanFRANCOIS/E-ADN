@@ -1,5 +1,9 @@
 # Fonctionnement du projet
 
+## Documentation
+
+Voir la doc : [Documentation](./doc/)
+
 ## Branches
 
 ### `Feat-SETUP/[nom]`
