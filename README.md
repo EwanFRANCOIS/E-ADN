@@ -2,7 +2,7 @@
 
 ## Documentation
 
-Voir la doc : [Documentation](./doc/)
+Voir la doc : [Documentation](./doc/Main.md)
 
 ## Branches
 
