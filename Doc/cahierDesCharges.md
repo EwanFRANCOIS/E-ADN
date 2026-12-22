@@ -53,14 +53,14 @@ Le public cible seront toutes personnes travaillant dans le domaine de la biolog
 
 ### Architecture technique
 
-- **Socle applicatif** : Tauri (`src-tauri/`) hébergeant une interface web locale (`src/`), sans backend distant ni base de données.
+- **Socle applicatif** : Tauri (`../src-tauri`) hébergeant une interface web locale (`src/`), sans backend distant ni base de données.
 - **Stack front-end** : HTML5, CSS3 et JavaScript/TypeScript léger (compatible avec un démarrage simple dans WebStorm).
 - **Séparation des responsabilités** :
   - `src/data/` : table du code génétique (codons → acides aminés / `STOP`) et règles de complémentarité.
   - `src/logic/` : fonctions pures de nettoyage, validation, complémentarité, transcription ARN et traduction (sans accès au DOM).
   - `src/ui/` : rendu des cartes, gestion des événements, messages d'erreur et mise à jour de l'affichage.
   - `src/styles/` : variables CSS (couleurs, typographie monospace, états d'interface).
-- **Frontière Tauri** : logique biologique exécutée côté front-end pour le MVP ; commandes Rust (`src-tauri/src/`) réservées aux besoins natifs futurs.
+- **Frontière Tauri** : logique biologique exécutée côté front-end pour le MVP ; commandes Rust (`../src-tauri/src`) réservées aux besoins natifs futurs.
 
 ### Critères d'évaluation
 
