@@ -1,0 +1,35 @@
+# Fonctionnement du projet
+
+## Branches
+
+### `Feat-SETUP/[nom]`
+
+Souvent la première branche créée.
+
+Ici c'est juste pour mettre en place les vues principales sur le projet sans forcément toucher à la complexité derrière.
+
+### `Feat-ALGO/[nom]`
+
+Branche qui va se baser principalement sur la complexité algorithmique et le code principale (controlleur, modèle, etc...)
+
+### `Fix-VIEW/[nom]`
+
+Branche qui va s'occuper de corriger des erreurs côté vues et front-end principalement
+
+### `Fix-ALGO/[nom]`
+
+Branche qui va s'occuper de corriger les erreurs côté backend et algorithmie.
+
+## Commit
+
+### `Feat/[Commit]`
+
+Ajout d'une nouvelle fonctionnalité sur le projet.
+
+### `Fix/[Commit]`
+
+Correction d'une fonctionnalité déjà présente sur le projet.
+
+### `BugFix/[Commit]`
+
+Correction d'un Bug.
