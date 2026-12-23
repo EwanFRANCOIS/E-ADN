@@ -24,6 +24,16 @@ Branche qui va s'occuper de corriger des erreurs côté vues et front-end princi
 
 Branche qui va s'occuper de corriger les erreurs côté backend et algorithmie.
 
+### *Branche Particulière*
+
+### `Feat-M1/[nom]` 
+
+Branche qui va s'occuper des musts (dans le cas ici c'est le premier Must mais sinon ça sera M2, M3...).
+
+### `Fix-M1/[nom]`
+
+Comme précédement mais cette fois-ci pour les fix
+
 ## Commit
 
 ### `Feat/[Commit]`
