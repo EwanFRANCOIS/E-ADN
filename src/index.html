@@ -5,12 +5,22 @@
     <link rel="stylesheet" href="styles.css" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>E-ADN</title>
-    <script type="module" src="/main.js" defer></script>
   </head>
-
   <body>
-    <div class="title-container">
-      <h1>E-ADN</h1>
-    </div>
+
+  <div class="title-container">
+    <h1>E-ADN</h1>
+  </div>
+
+  <div class="ADN-Sequence-Zone">
+    <form id="ADN-Sequence-Zone-Form">
+      <label for="text-input">Saisissez votre séquence d'ADN : </label>
+      <textarea id="text-input" name="input-ADN" class="text-area-ADN"></textarea>
+      <button id="submit-button" type="button">Convertir</button>
+      <button id="reset-button" type="reset">Effacer</button>
+    </form>
+  </div>
+  <script src="script/main.js"></script>
+
   </body>
 </html>
