@@ -34,6 +34,10 @@ Branche qui va s'occuper des musts (dans le cas ici c'est le premier Must mais s
 
 Comme précédement mais cette fois-ci pour les fix
 
+### `E[nombre]`
+
+Branche qui va s'occuper principalement des Exigences IHM & ergonomique si elles n'ont pas été respectées pendant les MUST
+
 ## Commit
 
 ### `Feat/[Commit]`
