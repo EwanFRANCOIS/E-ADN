@@ -42,6 +42,12 @@
   justify-content: center;
 }
 
+.title-container {
+  display: flex;
+  margin-left: 25px;
+  margin-top: 5px;
+}
+
 a {
   font-weight: 500;
   color: #646cff;
