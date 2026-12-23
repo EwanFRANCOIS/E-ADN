@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "convertisseur_adn_arn",
+  "productName": "E-ADN",
   "version": "0.1.0",
   "identifier": "com.ewand.convertisseur_adn_arn",
   "build": {
@@ -10,9 +10,9 @@
     "withGlobalTauri": true,
     "windows": [
       {
-        "title": "convertisseur_adn_arn",
-        "width": 800,
-        "height": 600
+        "title": "E-ADN",
+        "width": 1020,
+        "height": 760
       }
     ],
     "security": {
