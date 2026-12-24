@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { runInNewContext } from "node:vm";
 import { test } from "node:test";
+import { runInNewContext } from "node:vm";
 import { fileURLToPath } from "node:url";
 
 const script = readFileSync(
@@ -9,47 +9,102 @@ const script = readFileSync(
     "utf8",
 );
 
-function getInputHandler() {
+function loadInterface() {
     let inputHandler;
+    let resetHandler;
+
     const input = {
+        value: "",
         addEventListener(eventName, handler) {
             assert.equal(eventName, "input");
             inputHandler = handler;
         },
     };
 
+    const complementaryShow = {
+        textContent: "",
+    };
+
+    const resetButton = {
+        value: "",
+        onclick: null,
+    };
+
     runInNewContext(script, {
         document: {
             getElementById(id) {
-                assert.equal(id, "text-input");
-                return input;
+                if (id === "text-input") return input;
+                if (id === "COMPLEMENTARY-SHOW-ZONE") return complementaryShow;
+                if (id === "reset-button") return resetButton;
+                throw new Error(`Élément DOM inattendu : ${id}`);
             },
         },
     });
 
+    resetHandler = resetButton.onclick;
+
     return {
         input,
+        complementaryShow,
+        resetButton,
         handleInput() {
-            assert.ok(inputHandler, "the input handler should be registered");
+            assert.ok(inputHandler);
             inputHandler();
+        },
+        handleReset() {
+            assert.ok(resetHandler);
+            resetHandler();
         },
     };
 }
 
-test("keeps A, T, G and C and converts lowercase letters to uppercase", () => {
-    const { input, handleInput } = getInputHandler();
-    input.value = "atgcATGC";
+test("affiche automatiquement le brin complémentaire ADN", () => {
+    const interfaceApp = loadInterface();
+    interfaceApp.input.value = "atgc";
 
-    handleInput();
+    interfaceApp.handleInput();
 
-    assert.equal(input.value, "ATGCATGC");
+    assert.equal(interfaceApp.input.value, "ATGC");
+    assert.equal(interfaceApp.complementaryShow.textContent, "TACG");
 });
 
-test("removes invalid characters, including pasted characters", () => {
-    const { input, handleInput } = getInputHandler();
-    input.value = "A-T G!C123\nN";
+test("les quatre bases respectent les règles d'appariement", () => {
+    const interfaceApp = loadInterface();
+    interfaceApp.input.value = "A T G C";
 
-    handleInput();
+    interfaceApp.handleInput();
 
-    assert.equal(input.value, "ATGC");
+    assert.equal(interfaceApp.input.value, "ATGC");
+    assert.equal(interfaceApp.complementaryShow.textContent, "TACG");
+});
+
+test("supprime les caractères interdits", () => {
+    const interfaceApp = loadInterface();
+    interfaceApp.input.value = "A-TG123C N";
+
+    interfaceApp.handleInput();
+
+    assert.equal(interfaceApp.input.value, "ATGC");
+});
+
+test("la longueur du résultat reste identique à celle de la saisie", () => {
+    const interfaceApp = loadInterface();
+    interfaceApp.input.value = "ACGT".repeat(25);
+
+    interfaceApp.handleInput();
+
+    assert.equal(
+        interfaceApp.complementaryShow.textContent.length,
+        interfaceApp.input.value.length,
+    );
+});
+
+test("efface la prévisualisation avec le bouton Effacer", () => {
+    const interfaceApp = loadInterface();
+    interfaceApp.input.value = "ATGC";
+    interfaceApp.handleInput();
+
+    interfaceApp.handleReset();
+
+    assert.equal(interfaceApp.complementaryShow.textContent, "");
 });

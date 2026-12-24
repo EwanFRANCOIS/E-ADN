@@ -1,9 +1,9 @@
 const input = document.getElementById("text-input");
-const ARNShow = document.getElementById("ARN-SHOW-ZONE");
+const CADNShow = document.getElementById("COMPLEMENTARY-SHOW-ZONE");
 const boutonEffacer = document.getElementById("reset-button");
 
-const ARN = {
-    A: "U",
+const ComplementaireADN = {
+    A: "T",
     T: "A",
     G: "C",
     C: "G"
@@ -15,12 +15,12 @@ input.addEventListener("input", () => {
     let nouvelleSequence = "";
 
     for (const base of input.value) {
-        nouvelleSequence += ARN[base];
+        nouvelleSequence += ComplementaireADN[base];
     }
 
-    ARNShow.textContent = nouvelleSequence;
+    CADNShow.textContent = nouvelleSequence;
 });
 
 boutonEffacer.onclick = () => {
-    ARNShow.textContent = boutonEffacer.value;
+    CADNShow.textContent = boutonEffacer.value;
 }
